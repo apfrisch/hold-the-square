@@ -811,7 +811,7 @@ function prep(m){m.waterP=all(m.water);m.parkP=all(m.park);m.streetP=pathOf(m.st
   const id=new Map(),pos=[],adj=[],node=q=>{const k=q[0]+','+q[1];if(!id.has(k)){id.set(k,pos.length);pos.push(q);adj.push([])}return id.get(k)};
   for(const s of m.street){const q=pairs(s);for(let i=1;i<q.length;i++){const a=node(q[i-1]),b=node(q[i]),l=far(q[i-1],q[i]);if(a!=b){adj[a].push([b,l]);adj[b].push([a,l])}}}
   let best=[];const seen=new Uint8Array(pos.length);for(let s=0;s<pos.length;s++){if(seen[s])continue;const c=[s];seen[s]=1;for(let i=0;i<c.length;i++)for(const[v]of adj[c[i]])if(!seen[v]){seen[v]=1;c.push(v)}if(c.length>best.length)best=c}
-  m.net={pos,adj,main:best,joints:pos.filter((_,i)=>new Set(adj[i].map(q=>q[0])).size>2)};if(!setBase(m,m.goal,!String(m.id).startsWith('my-')))throw Error('Fewer than 3 ways in');return m}
+  m.net={pos,adj,main:best,joints:pos.filter((_,i)=>new Set(adj[i].map(q=>q[0])).size>2)};setBack(m);if(!setBase(m,m.goal,!String(m.id).startsWith('my-')))throw Error('Fewer than 3 ways in');return m}
 // ---- from buildings to plots
 // Real maps cut a terrace into a dozen slivers. Small neighbours that touch become one block, so that every plot is worth a decision.
 const ringBox=v=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of v){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}return[a,b,c,d]};
@@ -831,6 +831,12 @@ function marks(m){const seen={},got=[];for(const[k,n,x,y]of m.marks||[]){const p
 function dijkstra(net,from,cost){const D=new Float64Array(net.pos.length).fill(1e9),P=new Int32Array(net.pos.length).fill(-1),h=[[0,from]];D[from]=0;
   while(h.length){const top=h[0],l=h.pop();if(h.length){h[0]=l;let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1][0]<h[c][0])c++;if(h[i][0]<=h[c][0])break;[h[c],h[i]]=[h[i],h[c]];i=c}}const[d,u]=top;if(d>D[u])continue;
     for(const[v,w]of net.adj[u]){const n=d+w*(cost?cost(u,v):1);if(n<D[v]){D[v]=n;P[v]=u;let i=h.push([n,v])-1;while(i){const p=i-1>>1;if(h[p][0]<=h[i][0])break;[h[p],h[i]]=[h[i],h[p]];i=p}}}}return[D,P]}
+// A house stands on a street when it is within 15 m of the middle of it. Behind a front garden or on a wide avenue it is further away:
+// then the nearest street counts up to 26 m, as long as no other house stands in between.
+function setBack(m){const{pos,adj,main}=m.net,E=[];for(const a of main)for(const[b]of adj[a])if(a<b)E.push([pos[a],pos[b]]);
+  for(const p of m.plots){const B=p.box;let d=26,from=null,to=null;for(const[a,c]of E){if(Math.max(a[0],c[0])<B[0]-d||Math.min(a[0],c[0])>B[2]+d||Math.max(a[1],c[1])<B[1]-d||Math.min(a[1],c[1])>B[3]+d)continue;
+      for(const v of p.v)for(let j=0;j<v.length;j++){let[e,f]=segD(v[j],a,c);if(e<d){d=e;from=v[j];to=[a[0]+(c[0]-a[0])*f,a[1]+(c[1]-a[1])*f]}for(const q of[a,c]){const w=v[(j+1)%v.length];[e,f]=segD(q,v[j],w);if(e<d){d=e;to=q;from=[v[j][0]+(w[0]-v[j][0])*f,v[j][1]+(w[1]-v[j][1])*f]}}}}
+    p.off=15;if(!from||d<=15)continue;let free1=true;for(let s=2;s<d&&free1;s+=2){const x=from[0]+(to[0]-from[0])*s/d,y=from[1]+(to[1]-from[1])*s/d;if(m.plots.some(o=>o!==p&&x>=o.box[0]&&x<=o.box[2]&&y>=o.box[1]&&y<=o.box[3]&&inside(o,x,y)))free1=false}if(free1)p.off=d+1}}
 // Moves the home base to the street nearest a point and works out every way in again. It can stand anywhere along a street:
 // the street is then split there by one extra point, which is taken out again at the next move. corner: only at a corner or bend.
 // m.R holds one shortest route per entrance, then detours: other ways from the same entrances.
@@ -853,8 +859,8 @@ function setBase(m,at0,corner){const{pos,adj,main}=m.net,edge=q=>q[0]<=.3||q[1]<
 // front: on a route. corner: at a junction on a route. hall: big. yard: near the routes, but nothing passes. null: scenery.
 function sortPlots(m){const J=m.net.joints,front=[],yard=[];m.plots.forEach((p,i)=>{p.i=i;p.kind=null;if(p.b)front.push(p);else yard.push(p)});
   const junction=p=>{let d=1e9;for(const q of J)if(q[0]>p.box[0]-14&&q[0]<p.box[2]+14&&q[1]>p.box[1]-14&&q[1]<p.box[3]+14)for(const v of p.v)for(let j=0;j<v.length;j++)d=Math.min(d,segD(q,v[j],v[(j+1)%v.length])[0]);return d};
-  // at most 90 on the streets and 24 behind them; the rest of the town is scenery
-  const worth=p=>(p.mark?1e6:0)+Math.sqrt(p.a)*(1+.25*p.b);front.sort((a,b)=>worth(b)-worth(a));front.forEach((p,k)=>{if(k>=90||(p.a<70&&!p.mark))return;p.kind=p.mark?'mark':'front'});
+  // at most 90 on the streets and 24 behind them; the rest of the town is scenery. Those near the base come first, then the biggest
+  const worth=p=>(p.mark?1e6:0)+(far(p.c,m.goal)<120&&p.a>=70?1e5:0)+Math.sqrt(p.a)*(1+.25*p.b);front.sort((a,b)=>worth(b)-worth(a));front.forEach((p,k)=>{if(k>=90||(p.a<70&&!p.mark))return;p.kind=p.mark?'mark':'front'});
   // halls are the dozen biggest, not every block in a city of big blocks
   front.filter(p=>p.kind=='front'&&p.a>=900).sort((a,b)=>b.a-a.a).slice(0,12).forEach(p=>p.kind='hall');
   const cand=front.filter(p=>p.kind=='front').map(p=>[junction(p),p]).filter(q=>q[0]<13).sort((a,b)=>a[0]-b[0]),keep=[];for(const[,p]of cand)if(keep.length<20&&keep.every(o=>far(o.c,p.c)>38)){keep.push(p);p.kind='corner'}
@@ -863,8 +869,8 @@ function segD(p,a,b){const x=b[0]-a[0],y=b[1]-a[1],f=Math.max(0,Math.min(1,((p[0
 // the point of a building nearest to a spot: [distance, x, y]. Distance 0 when the spot is on it.
 function nearWall(p,x,y){if(inside(p,x,y))return[0,x,y];let b=[1e9,x,y];for(const v of p.v)for(let j=0;j<v.length;j++){const a=v[j],c=v[(j+1)%v.length],[d,f]=segD([x,y],a,c);if(d<b[0])b=[d,a[0]+(c[0]-a[0])*f,a[1]+(c[1]-a[1])*f]}return b}
 function route(m,p,of,alt){const d=[0],hit=[];for(let i=1;i<p.length;i++)d.push(d[i-1]+far(p[i],p[i-1]));
-  m.plots.forEach((o,k)=>{let b=15.01,s=0;const B=o.box;for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i];if(Math.max(a[0],c[0])<B[0]-15||Math.min(a[0],c[0])>B[2]+15||Math.max(a[1],c[1])<B[1]-15||Math.min(a[1],c[1])>B[3]+15)continue;
-    for(const v of o.v)for(let j=0;j<v.length;j++){let[e,f]=segD(v[j],a,c);if(e<b){b=e;s=d[i-1]+f*(d[i]-d[i-1])}e=segD(a,v[j],v[(j+1)%v.length])[0];if(e<b){b=e;s=d[i-1]}}}if(b<=15)hit.push([s,k])});
+  m.plots.forEach((o,k)=>{const F=o.off||15;let b=F+.01,s=0;const B=o.box;for(let i=1;i<p.length;i++){const a=p[i-1],c=p[i];if(Math.max(a[0],c[0])<B[0]-F||Math.min(a[0],c[0])>B[2]+F||Math.max(a[1],c[1])<B[1]-F||Math.min(a[1],c[1])>B[3]+F)continue;
+    for(const v of o.v)for(let j=0;j<v.length;j++){let[e,f]=segD(v[j],a,c);if(e<b){b=e;s=d[i-1]+f*(d[i]-d[i-1])}e=segD(a,v[j],v[(j+1)%v.length])[0];if(e<b){b=e;s=d[i-1]}}}if(b<=F)hit.push([s,k])});
   return{p,d,len:d[d.length-1],hit:hit.sort((a,b)=>a[0]-b[0]),path:pathOf([p.flat()],false),of,alt}}
 function at(r,s){let i=1;while(i<r.d.length-1&&r.d[i]<s)i++;const a=r.p[i-1],b=r.p[i],L=r.d[i]-r.d[i-1]||1,f=Math.max(0,Math.min(1,(s-r.d[i-1])/L));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,(b[0]-a[0])/L,(b[1]-a[1])/L]}
 // Tower positions on a roof: as many as the floor space carries (1 to 8), spread evenly over the whole of it.
