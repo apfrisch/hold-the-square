@@ -710,7 +710,7 @@ dt{width:19px;height:19px;font-size:0;background:var(--i) center/contain no-repe
 .aimed{pointer-events:auto;cursor:pointer}.bar{flex:1;height:8px;border-radius:5px;background:#0009;box-shadow:0 0 0 1px #c39a5e88;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
 footer{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:20px 12px max(10px,env(safe-area-inset-bottom));display:grid;gap:7px;pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--veil) 60%,transparent) 40%,color-mix(in srgb,var(--veil) 92%,transparent))}
 #acts{display:flex;gap:7px;flex-wrap:wrap}#acts button{display:flex;align-items:center;gap:7px;min-height:44px;padding:4px 13px 4px 8px;font-size:16.5px}#acts i{width:16px;height:16px;border-radius:50%;border:2px solid #fff1d6}#acts .on{outline:3px solid var(--sun);outline-offset:-2px}#acts .go{padding:4px 14px}body.looking #acts,body.picking #acts{display:none}footer button,#foes,#act,#look{pointer-events:auto}
-@media (min-width:760px){footer{right:auto;width:460px;background:none}}
+@media (min-width:760px){footer{right:auto;width:460px;background:none}.osm{bottom:0!important}}
 #msg{margin:0;font-size:15.5px;line-height:1.2;text-shadow:0 1px 3px #000,0 0 8px #000}
 .row{display:flex;gap:8px}.row .go{flex:1;font-size:18px}#snd{flex:none;width:44px;padding:0;display:grid;place-items:center}#snd .off,#snd.mute .on{display:none}#snd.mute .off{display:inline}
 /* a chosen roof or tower opens a page */
@@ -835,6 +835,21 @@ body.wide.scenic #over{background:linear-gradient(90deg,transparent 40%,#1a0f0ab
 body.scenic .osm{bottom:3px;right:auto;left:0;border-radius:0 6px 6px 0}
 .sgn9{width:46px;height:46px;flex:none;background:#e6d5ae;border-radius:9px;opacity:0;transition:opacity .25s}.sgn9.in{opacity:1}
 .key9{grid-template-columns:1fr 1fr;gap:10px 12px}.key9 .li{gap:8px;align-items:flex-start}.key9 small{line-height:1.15}body.wide .key9{grid-template-columns:repeat(4,1fr)}
+
+/* ---- a phone on its side: one column on the left, the map beside it. The width comes from settings.js */
+body.low header{right:auto;width:var(--side);background:none;padding-bottom:20px}body.low header:before{content:'';position:fixed;z-index:-1;left:0;top:0;bottom:0;width:calc(var(--side) + 34px);background:linear-gradient(90deg,color-mix(in srgb,var(--veil) 86%,transparent) calc(100% - 60px),transparent);transition:opacity .6s}body.low.wave header:before{opacity:.72}body.low:has(#over:not([hidden])) header:before{display:none}
+body.low footer{right:auto;width:var(--side);background:none;padding-top:0;z-index:4}body.low #msg{font-size:15px;max-height:calc(6em + 2px);overflow:auto}
+body.low :is(#schools,#boss){z-index:4;right:auto;width:calc(var(--side) - 20px)}body.low #boss{padding:5px 11px 7px}
+body.low .zoom{top:max(8px,env(safe-area-inset-top))}body.low .osm{bottom:0}
+body.low :is(#coach,#lookhint){left:calc(var(--side) + 14px);top:10px}body.low #omen{left:calc(var(--side) + 16px);top:34px}body.low #soon1{left:calc(50% + var(--side)/2);top:10px}
+body.low.picking footer{background:var(--sheet);max-height:calc(100vh/var(--ui) - var(--top) + 8px);overflow-y:auto;border-radius:0 14px 0 0;padding:10px 12px 10px;box-shadow:4px 0 20px #0008}body.low.picking #msg{max-height:none;font-size:15px}
+body.low .strip .opt{flex-basis:calc((100% - 20px)/3.35);padding:6px 5px;gap:2px;font-size:15px}body.low .strip .opt canvas{width:36px!important;height:36px!important}body.low .strip .opt small{-webkit-line-clamp:2;margin-top:1px;font-size:13px}body.low .strip .opt em{padding:3px 9px;font-size:15px}body.low #act{gap:6px}body.low #act .go{min-height:44px;padding:3px 10px}body.low #act .go canvas{width:36px!important;height:36px!important}body.low .ends{gap:6px;flex-wrap:nowrap;position:sticky;bottom:0;z-index:1;margin:0 -12px;padding:5px 12px 9px;background:#ead9b2}body.low .ends button{padding:4px 6px;font-size:15px;min-height:42px}body.low .ends small{font-size:13px}body.low.picking footer{gap:5px;padding-top:8px;padding-bottom:0}body.low.picking #msg{line-height:1.16;font-size:14.5px}
+body.low:has(#over:not([hidden])) header{width:auto;right:0}
+body.low #front{padding:max(14px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-left)) 12px max(30px,env(safe-area-inset-left))}body.low #front .name{gap:3px}body.low #front i{font-size:15px}body.low #front .name b{font-size:min(20vh,84px)}body.low #frontgo{gap:8px;max-width:400px;margin:0}body.low #frontgo button{min-height:44px;font-size:19px}body.low #frontgo p{font-size:15.5px}body.low #frontgo .nightc{padding:5px 12px 6px 8px}body.low #front .nightc b{font-size:20px}body.low #frontgo .front3 button{min-height:40px;font-size:15.5px}
+body.low #prize{padding:8px 24px}body.low .pz{max-width:600px;gap:4px}body.low .pz b{font-size:42px}body.low .pz p{font-size:16.5px}body.low .rays{width:32vh}body.low .pz .go{margin-top:4px;min-height:44px;max-width:380px}
+body.low #tale{padding-bottom:0}
+body.low .strip .opt{position:relative}body.low .strip .opt canvas{width:32px!important;height:32px!important;align-self:flex-start}body.low .strip .opt em{position:absolute;right:5px;top:9px;font-size:13.5px;padding:4px 6px;white-space:nowrap}
+@media (max-height:350px){body.low.picking footer{max-height:calc(100vh/var(--ui))}body.low #front .name i{display:none}body.low #front .name b{font-size:min(17vh,56px)}body.low #front{padding-top:10px;padding-bottom:8px}body.low #frontgo{gap:6px}body.low .strip .opt{flex-basis:100px}}
 </style>
 </head><body>
 <header id="header"><h1 id="city">Hold the Square</h1>
@@ -2786,7 +2801,8 @@ function banks(g,K0){const stone=mixC(K0.kerb,K0.street,.62),low=mixC(K0.kerb,K0
 const OPT0={music:.7,fx:.9,text:1,shake:1,flash:1,sharpness:'auto',tips:1};let opts={...OPT0};try{const o=JSON.parse(localStorage.tdopts||'{}');for(const k in OPT0)if(typeof o[k]==typeof OPT0[k])opts[k]=o[k]}catch{}
 const keepOpts=()=>{try{localStorage.tdopts=JSON.stringify(opts)}catch{}};
 // one number for the size of all text and buttons: 1 on a phone, more on a big screen far away, and the player's own wish on top
-let ui1=1;function fitText(){const w=innerWidth,h=innerHeight,auto=w>=900&&h>=560?Math.max(1,Math.min(2.4,Math.min(w/1330,h/760))):1,most=Math.max(1,Math.min(w/330,h/430));ui1=Math.round(Math.min(most,auto*opts.text)*100)/100;document.documentElement.style.setProperty('--ui',ui1);document.body.classList.toggle('wide',w/ui1>=900&&h/ui1>=480)}
+let ui1=1,side9=0;function fitText(){const w=innerWidth,h=innerHeight,auto=w>=900&&h>=560?Math.max(1,Math.min(2.4,Math.min(w/1330,h/760))):1,most=Math.max(1,Math.min(w/330,h/430));ui1=Math.round(Math.min(most,auto*opts.text)*100)/100;document.documentElement.style.setProperty('--ui',ui1);// a phone on its side: all there is to read and press goes into one column on the left, the map gets the rest
+  const W=w/ui1,H=h/ui1,low=w>h&&H<480&&W>=560;side9=low?Math.round(Math.min(360,Math.max(W*.44,Math.min(312,W*.5)))):0;document.documentElement.style.setProperty('--side',side9+'px');document.body.classList.toggle('low',low);document.body.classList.toggle('wide',W>=900&&H>=480||low&&W>=740)}
 addEventListener('resize',fitText);fitText();
 function sharpen(){fine=opts.sharpness=='high'?1:opts.sharpness=='low'?.66:.87;slow=16;slowN=0;if(R3&&cw>1){R3.setPixelRatio(dpr*fine);R3.setSize(cw,ch,false)}}
 const volume=()=>{if(!rig)return;rig.main.gain.setTargetAtTime(.89*opts.fx,rig.ac.currentTime,.05);rig.tunes?.gain.setTargetAtTime(opts.music,rig.ac.currentTime,.1)};
@@ -2948,20 +2964,20 @@ void main() {`).replace('#include <color_fragment>',`#include <color_fragment>
 const houseM=drawn('house'),plotM=drawn('plot'),groundM=drawn('ground'),waterM=drawn('water');
 const _v=new THREE.Vector3(),_w=new THREE.Vector3(),ray=new THREE.Raycaster(),_p=new THREE.Vector2();
 // the map lies under the whole screen: pad is what the panels above and below cover, so that the middle of the map is the middle of what you see
-const pad={t:0,b:0,k:236,c:0};
+const pad={t:0,b:0,l:0,k:236,c:0};let tall9=null;
 const tall1=i=>$(i).getBoundingClientRect().height;
-function covered(){const h=tall1('header')-14*ui1,f=tall1('footer'),css=document.documentElement.style;if(h>0)css.setProperty('--top',h/ui1+'px');if(f>0)css.setProperty('--bot',f/ui1+'px');if(document.body.classList.contains('picking')||h<=0||f<=0)return;if(pad.t!=h||pad.b!=f){pad.t=h;pad.b=f;if(M&&cw>1)clamp()}}
+function covered(){const h=tall1('header')-14*ui1,f=tall1('footer'),css=document.documentElement.style;if(h>0)css.setProperty('--top',h/ui1+'px');if(f>0)css.setProperty('--bot',f/ui1+'px');if(h<=0||f<=0)return;const l=side9*ui1,pick=document.body.classList.contains('picking');let t=h,b=f;if(l)t=b=0;else if(pick){if(!pad.l)return;t=tall9?.[0]||h;b=tall9?.[1]||118*ui1}else tall9=[h,f];if(pad.t!=t||pad.b!=b||pad.l!=l){pad.t=t;pad.b=b;pad.l=l;if(M&&cw>1)clamp()}}
 // brings what was tapped out from under the page that opened
-function uncover(x,y){requestAnimationFrame(()=>{if(!sel)return;const low=ch-tall1('footer')-46,top1=pad.t+30,to=y>low?low:y<top1?top1:y;if(to==y)return;const a=toM(x,y),b=toM(x,to);glide({x:V.x+a[0]-b[0],y:V.y+a[1]-b[1]})})}
+function uncover(x,y){requestAnimationFrame(()=>{if(!sel)return;const low=ch-(pad.l?0:tall1('footer'))-46,top1=pad.t+30,to=y>low?low:y<top1?top1:y,tx=Math.max(pad.l+46,Math.min(cw-(pad.l?70:0),x)),qx=pad.l||x<0||x>cw?tx:x;if(to==y&&qx==x)return;const a=toM(x,y),b=toM(qx,to);glide({x:V.x+a[0]-b[0],y:V.y+a[1]-b[1]})})}
 let drawing=false;
-function aimCam(){const d=ch/2/Math.tan(FOV*Math.PI/360)/V.s,c=Math.cos(V.t),s=Math.sin(V.t);cam.aspect=cw/ch;cam.near=Math.max(2,d*.12);cam.far=d*3+2600;const[jx,jy]=drawing?jolt():[0,0];cam.position.set(V.x+jx+Math.sin(V.r)*s*d,c*d,V.y+jy+Math.cos(V.r)*s*d);cam.up.set(-Math.sin(V.r),0,-Math.cos(V.r));cam.lookAt(V.x+jx,0,V.y+jy);cam.setViewOffset(cw,ch,0,(pad.b-pad.t)/2,cw,ch);cam.updateMatrixWorld()}
+function aimCam(){const d=ch/2/Math.tan(FOV*Math.PI/360)/V.s,c=Math.cos(V.t),s=Math.sin(V.t);cam.aspect=cw/ch;cam.near=Math.max(2,d*.12);cam.far=d*3+2600;const[jx,jy]=drawing?jolt():[0,0];cam.position.set(V.x+jx+Math.sin(V.r)*s*d,c*d,V.y+jy+Math.cos(V.r)*s*d);cam.up.set(-Math.sin(V.r),0,-Math.cos(V.r));cam.lookAt(V.x+jx,0,V.y+jy);cam.setViewOffset(cw,ch,scene9||fronted?0:-pad.l/2,(pad.b-pad.t)/2,cw,ch);cam.updateMatrixWorld()}
 const toS=(x,y,h=0)=>{_v.set(x,h,y).project(cam);return[(_v.x+1)/2*cw,(1-_v.y)/2*ch]};
 const toM=(px,py,h=0)=>{_v.set(px/cw*2-1,1-py/ch*2,.5).unproject(cam).sub(cam.position);const k=(h-cam.position.y)/Math.min(-1e-3,_v.y);return[cam.position.x+_v.x*k,cam.position.z+_v.z*k]};
-const fit=()=>Math.min(cw/M.w,(ch-pad.t-pad.b)/M.h)*.9;
+const fit=()=>Math.min((cw-pad.l)/M.w,(ch-pad.t-pad.b)/M.h)*.9;
 let stirred=0;
 function clamp(){stirred=performance.now();V.s=Math.max(fit(),Math.min(11,V.s));V.t=Math.max(0,Math.min(TILT,V.t));V.x=Math.max(M.w*.04,Math.min(M.w*.96,V.x));V.y=Math.max(M.h*.04,Math.min(M.h*.96,V.y));aimCam()}
 // keeps the ground point under (px,py) where it is, or moves it to (qx,qy)
-function turn(f,a,px=cw/2,py=ch/2,qx=px,qy=py,tilt=0){aimCam();const m=toM(px,py);V.s=Math.max(fit(),Math.min(11,V.s*f));V.r+=a;V.t=Math.max(0,Math.min(TILT,V.t+tilt));aimCam();const n=toM(qx,qy);V.x+=m[0]-n[0];V.y+=m[1]-n[1];clamp()}
+function turn(f,a,px=(cw+pad.l)/2,py=ch/2,qx=px,qy=py,tilt=0){aimCam();const m=toM(px,py);V.s=Math.max(fit(),Math.min(11,V.s*f));V.r+=a;V.t=Math.max(0,Math.min(TILT,V.t+tilt));aimCam();const n=toM(qx,qy);V.x+=m[0]-n[0];V.y+=m[1]-n[1];clamp()}
 let gliding=0;function glide(to,ms=260){const a={...V},t0=performance.now(),id=++gliding;const go=()=>{if(id!=gliding)return;const f=Math.min(1,(performance.now()-t0)/ms),e=1-(1-f)**3;for(const k in to)V[k]=a[k]+(to[k]-a[k])*e;clamp();if(f<1)requestAnimationFrame(go);else{V.r=Math.atan2(Math.sin(V.r),Math.cos(V.r));if(Math.abs(V.r)<.01)V.r=0;$('north').hidden=!V.r}};go()}
 const spinTo=r=>glide({r});
 // A phone that cannot keep up gets a slightly coarser picture first, in steps too small to notice (it starts at 87% and first goes to 80%). Only if it is far behind come plainer shadows, emptier streets and a coarser picture still.
@@ -2970,7 +2986,8 @@ let fine=.87,lean1=false,due1=false,slow=16,slowN=0;function pace(ms){if(due1&&S
 function leaner(){lean1=true;if(!R3)return;R3.shadowMap.type=THREE.BasicShadowMap;for(const m of[houseM,plotM,groundM,waterM,paintM,paintI,paintC])m.needsUpdate=true;R3.shadowMap.needsUpdate=true}
 // The graphics chip needs a moment for every new kind of surface. All of them are prepared behind the first page of a place, or the game would stop short when the first creature, shot or boss appears.
 let warmed=false;function warm(){if(warmed||!R3)return;warmed=true;const o=new THREE.Group(),G=new THREE.BufferGeometry();for(const k of['position','normal','color'])G.setAttribute(k,new THREE.Float32BufferAttribute(new Float32Array(9),3));for(const m of[creM,HURT,behindM,whirlM,plantM,crackM,LANE.own,poolM,flameM,...Object.values(MOOD)])o.add(new THREE.Mesh(G,m));scene.add(o);R3.compile(scene,cam);scene.remove(o);G.dispose()}
-function resize(){covered();const r=cv.getBoundingClientRect();if(!M||!r.width||!r.height)return;cw=r.width;ch=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=cw*dpr;cv.height=ch*dpr;R3?.setPixelRatio(dpr*fine);R3?.setSize(cw,ch,false);if(!placed){placed=true;V={x:M.goal[0],y:M.goal[1],s:Math.max(cw/M.w,(ch-pad.t-pad.b)/M.h)*1.5,r:0,t:V.t};$('north').hidden=true}clamp()}
+function resize(){covered();const r=cv.getBoundingClientRect();if(!M||!r.width||!r.height)return;cw=r.width;ch=r.height;dpr=Math.min(2,devicePixelRatio||1);cv.width=cw*dpr;cv.height=ch*dpr;R3?.setPixelRatio(dpr*fine);R3?.setSize(cw,ch,false);if(!placed){placed=true;V={x:M.goal[0],y:M.goal[1],s:Math.max((cw-pad.l)/M.w,(ch-pad.t-pad.b)/M.h)*1.5,r:0,t:V.t};$('north').hidden=true}clamp();if(sel&&M.plots[sel.i]&&cw>ch!=lay9)uncover(...toS(...M.plots[sel.i].c,M.plots[sel.i].top));lay9=cw>ch}
+let lay9=false;
 function newMap(){built='';dirty=true;resize()}
 const ro=new ResizeObserver(resize);ro.observe(cv);const ro2=new ResizeObserver(covered);ro2.observe($('header'));ro2.observe($('footer'));
 $('zin').onclick=()=>turn(1.5,0);$('zout').onclick=()=>turn(1/1.5,0);$('rot').onclick=()=>spinTo((Math.round(V.r/(Math.PI/4))+1)*Math.PI/4);$('north').onclick=()=>spinTo(0);$('tilt').onclick=()=>glide({t:V.t<.3?.85:V.t<1?TILT:0});
@@ -3210,9 +3227,9 @@ function draw(dt=.016){frontFrame(dt);sceneFrame(dt);const K0=skin(),night=K0==S
   // street names lie along their street
   names2(dt,K0);g.font='700 13px '+FONT;
   const plates=[];
-  if(V.s>1.1)for(const p of M.plots)if(p.mark&&p.kind){const q=toS(...(p.seat||p.c),p.top+(p.high?p.high+2.5:15*propSize(p)));if(q[0]>0&&q[0]<cw&&q[1]>pad.t+12+(q[0]<cw-70?pad.c:0)&&q[1]<ch-pad.b-14){plates.push([...q,p.name.length*3.9]);label(p.name,q[0],q[1],'#a81558','#fff');if(!S.look){const w=46,f=holds(p.mark)?1:Math.min(1,haveOf(p.mark)/needOf(p.mark));g.fillStyle='#fff';g.fillRect(q[0]-w/2-2,q[1]+9,w+4,8);g.fillStyle='#e9c3d5';g.fillRect(q[0]-w/2,q[1]+11,w,4);g.fillStyle=f==1?'#e0a92e':'#d6246e';g.fillRect(q[0]-w/2,q[1]+11,w*f,4)}}}
+  if(V.s>1.1)for(const p of M.plots)if(p.mark&&p.kind){const q=toS(...(p.seat||p.c),p.top+(p.high?p.high+2.5:15*propSize(p)));if(q[0]>(pad.l&&pad.l+34)&&q[0]<cw&&q[1]>pad.t+12+(q[0]<cw-70?pad.c:0)&&q[1]<ch-pad.b-14){plates.push([...q,p.name.length*3.9]);label(p.name,q[0],q[1],'#a81558','#fff');if(!S.look){const w=46,f=holds(p.mark)?1:Math.min(1,haveOf(p.mark)/needOf(p.mark));g.fillStyle='#fff';g.fillRect(q[0]-w/2-2,q[1]+9,w+4,8);g.fillStyle='#e9c3d5';g.fillRect(q[0]-w/2,q[1]+11,w,4);g.fillStyle=f==1?'#e0a92e':'#d6246e';g.fillRect(q[0]-w/2,q[1]+11,w*f,4)}}}
   // free roofs all have one colour; a small sign marks those with an advantage
-  if(V.s>1.5)for(const p of M.plots)if(SIGN[p.kind]&&!S.b[p.i]&&!p.shut&&!(sel?.i==p.i&&sel.pre)){const q=toS(...p.c,p.top);if(q[0]>0&&q[0]<cw&&q[1]>pad.t+10+(q[0]<cw-90?pad.c:0)&&q[1]<ch-pad.b-6&&!plates.some(b=>Math.abs(q[0]-b[0])<b[2]+15&&Math.abs(q[1]-b[1]-4)<24))SIGN[p.kind](g,q[0],q[1],Math.min(11,5+V.s*1.6))}
+  if(V.s>1.5)for(const p of M.plots)if(SIGN[p.kind]&&!S.b[p.i]&&!p.shut&&!(sel?.i==p.i&&sel.pre)){const q=toS(...p.c,p.top);if(q[0]>pad.l&&q[0]<cw&&q[1]>pad.t+10+(q[0]<cw-90?pad.c:0)&&q[1]<ch-pad.b-6&&!plates.some(b=>Math.abs(q[0]-b[0])<b[2]+15&&Math.abs(q[1]-b[1]-4)<24))SIGN[p.kind](g,q[0],q[1],Math.min(11,5+V.s*1.6))}
   if(S.look){ring(...M.goal,NEAR,.8,'#ffffff',null,6);ring(...M.goal,NEAR,.8,'#d6246e',null,3);for(const q of roomAt(M).at0){const a=toS(...q);dot(g,...a,5,'#fff');dot(g,...a,3.6,'#24170f')}}
   // what is known about the boss to come
   if(S.boss&&!S.beat){const o=omensHere(),col=BOSS[S.boss].c,f=S.due?1:.75;g.globalAlpha=f;if(S.due||V.s>2.2)for(const k of['up','call'])for(const p of o[k]){if(S.due)ring(...p,k=='up'?13:7,.6,col,col+'2e',2.5);const q=toS(...p,1);if(q[0]>-20&&q[0]<cw+20&&q[1]>-20&&q[1]<ch+20)if(q[1]>pad.t+8)omenDot(g,q[0],q[1],S.due?Math.min(13.8,5.7+V.s*2):Math.min(8.5,3+V.s),k,col=='#d08a3a'?'#a05f14':'#2f55c8')}g.globalAlpha=1}
@@ -3227,13 +3244,13 @@ function draw(dt=.016){frontFrame(dt);sceneFrame(dt);const K0=skin(),night=K0==S
   for(const p of S.pops){if(p.txt||p.big||p.die)continue;g.globalAlpha=Math.min(1,p.t*3);ring(p.x,p.y,Math.max(1,p.big?p.big*(1-Math.min(.9,p.t)*.8):9-p.t*14),.8,p.c,null,2.5);g.globalAlpha=1}
   g.font='700 16px '+FONT;for(const p of S.pops)if(p.txt){const q=toS(p.x,p.y,p.h||0);g.globalAlpha=Math.min(1,p.t*2);label(p.txt,q[0],q[1]-12-(1.6-p.t)*22,p.c);g.globalAlpha=1}
   if(S.on)whoComes();
-  if(!S.on){const seen=[];for(const i of S.on?S.gates:[...S.gates,...S.soon]){const r=M.R[i],[X,Y]=toS(...r.p[0]),[x,y]=onEdge(X,Y,16);if(seen.some(q=>far(q,[x,y])<24))continue;seen.push([x,y]);const e=toS(...r.p[1]),a=Math.hypot(X-x,Y-y)>30?Math.atan2(ch/2-y,cw/2-x):Math.atan2(e[1]-Y,e[0]-X),z=1+Math.sin(clock*4)*.1;dot(g,x,y,13*z,'#fff');dot(g,x,y,11*z,S.soon.includes(i)?'#54707c':r.alt?'#f26a00':'#d6246e');g.save();g.translate(x,y);g.rotate(a);poly(g,'#fff',6,0,-4,-5,-4,5);g.restore()}}
+  if(!S.on){const seen=[];for(const i of S.on?S.gates:[...S.gates,...S.soon]){const r=M.R[i],[X,Y]=toS(...r.p[0]),[x,y]=onEdge(X,Y,16);if(seen.some(q=>far(q,[x,y])<24))continue;seen.push([x,y]);const e=toS(...r.p[1]),a=Math.hypot(X-x,Y-y)>30?Math.atan2(ch/2-y,(cw+pad.l)/2-x):Math.atan2(e[1]-Y,e[0]-X),z=1+Math.sin(clock*4)*.1;dot(g,x,y,13*z,'#fff');dot(g,x,y,11*z,S.soon.includes(i)?'#54707c':r.alt?'#f26a00':'#d6246e');g.save();g.translate(x,y);g.rotate(a);poly(g,'#fff',6,0,-4,-5,-4,5);g.restore()}}
 }
 // a place on the edge of the picture for something outside it, clear of the buttons and the signs in the corner
-function onEdge(X,Y,m){let x=Math.max(m,Math.min(cw-m,X)),y=Math.max(pad.t+m+2,Math.min(ch-pad.b-m,Y));const low=pad.t+(S.on?46:pad.k);if(x>cw-64&&y<low+m){if(X>cw-m&&Y>pad.t)y=low+m;else x=cw-64-m}if(pad.c&&x<cw-64&&y<pad.t+pad.c+m+2)y=pad.t+pad.c+m+2;if(x>cw-218-m)y=Math.min(y,ch-pad.b-m-20);return[x,y]}
+function onEdge(X,Y,m){let x=Math.max(pad.l+m,Math.min(cw-m,X)),y=Math.max(pad.t+m+2,Math.min(ch-pad.b-m,Y));const low=pad.t+(S.on?46:pad.k);if(x>cw-64&&y<low+m){if(X>cw-m&&Y>pad.t)y=low+m;else x=cw-64-m}if(pad.c&&x<cw-64&&y<pad.t+pad.c+m+2)y=pad.t+pad.c+m+2;if(x>cw-218-m)y=Math.min(y,ch-pad.b-m-20);return[x,y]}
 // Who is on the way and out of sight: for every street the first of them, and how many there are. A tap takes you there.
 const comers=[];
-function whoComes(){comers.length=0;const by=new Map();for(const e of S.en){if(e.x==null||e.under||e.hp<=0||e.k=='boss')continue;const k=e.air?'air':e.r;let o=by.get(k);if(!o)by.set(k,o={e,n:0,out:0,d:1e9});o.n++;const d=far([e.x,e.y],M.goal),q=toS(e.x,e.y,2);if(q[0]<-6||q[0]>cw+6||q[1]<pad.t-4||q[1]>ch-pad.b+6)o.out++;else o.d=-1;if(o.d>=0&&d<o.d){o.d=d;o.e=e;o.q=q}}
+function whoComes(){comers.length=0;const by=new Map();for(const e of S.en){if(e.x==null||e.under||e.hp<=0||e.k=='boss')continue;const k=e.air?'air':e.r;let o=by.get(k);if(!o)by.set(k,o={e,n:0,out:0,d:1e9});o.n++;const d=far([e.x,e.y],M.goal),q=toS(e.x,e.y,2);if(q[0]<pad.l-6||q[0]>cw+6||q[1]<pad.t-4||q[1]>ch-pad.b+6)o.out++;else o.d=-1;if(o.d>=0&&d<o.d){o.d=d;o.e=e;o.q=q}}
   for(const o of[...by.values()].filter(o=>o.d>=0&&o.q).sort((a,b)=>a.d-b.d).slice(0,5)){const[x,y]=onEdge(...o.q,21);if(comers.some(c=>far(c.at,[x,y])<44)){const c=comers.find(c=>far(c.at,[x,y])<44);c.n+=o.n;continue}comers.push({at:[x,y],e:o.e,n:o.n,q:o.q})}
   for(const c of comers){const[x,y]=c.at,a=Math.atan2(c.q[1]-y,c.q[0]-x);g.save();g.translate(x,y);g.rotate(a);poly(g,'#d6246e',24,0,14,-8,14,8);g.restore();dot(g,x,y,18,'#d6246e');dot(g,x,y,15.5,'#f3e6cd');g.drawImage(portrait(EN[c.e.k]?c.e.k+(c.e.champ?'!'+c.e.champ:''):'walker',40),x-15,y-15,30,30);if(c.n>1){g.font='700 13px '+FONT;const t=''+c.n,w=Math.max(17,g.measureText(t).width+9);g.fillStyle='#24170f';const u=x>cw-44?x-5-w:x+5;g.beginPath();g.roundRect(u,y+5,w,17,8.5);g.fill();g.fillStyle='#fff6e0';g.fillText(t,u+w/2,y+14)}}}
 // the chosen plot or tower: its spots, what it reaches, and who it would help
@@ -3636,7 +3653,7 @@ const named=new Map();let nameT=0,nameAt='';
 // on a street they come by, the name keeps to the kerb, so that the arrows stay free
 let kerbKey='';const kerbs=new Map();function kerbOf(i,x,y){if(kerbKey!=lanes.key){kerbKey=lanes.key;kerbs.clear()}let k=kerbs.get(i);if(k==null){k=0;for(const w of ROWS)for(let j=w.j;j<w.r.p.length&&w.r.d[j]<=w.b+.1;j++)if(segD([x,y],w.r.p[j-1],w.r.p[j])[0]<7){k=5;break}kerbs.set(i,k)}return k}
 const plainName=t=>t.split(';').pop().trim();
-function pickNames(){pad.k=document.querySelector('.zoom').offsetHeight+4;pad.c=$('schools').hidden?0:$('schools').offsetHeight;const c0=cv.getBoundingClientRect(),boxes=[...document.querySelectorAll('#schools:not([hidden]) button,.zoom button,.osm,#boss:not([hidden]),#lookhint,header,footer')].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-c0.left-4,r.top-c0.top-4,r.right-c0.left+4,r.bottom-c0.top+4]);
+function pickNames(){pad.k=document.querySelector('.zoom').offsetHeight+(pad.l?14:4);pad.c=$('schools').hidden||pad.l?0:$('schools').offsetHeight;const c0=cv.getBoundingClientRect(),boxes=[...document.querySelectorAll('#schools:not([hidden]) button,.zoom button,.osm,#boss:not([hidden]),#lookhint,header,footer')].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-c0.left-4,r.top-c0.top-4,r.right-c0.left+4,r.bottom-c0.top+4]);
   const spots=S.tw.map(t=>[...toS(t.x,t.y,M.plots[t.i].top+3),4.2*V.s+7]);spots.push([...toS(...M.goal,4),5*V.s+8]);for(const p of M.plots)if(p.mark&&p.kind&&V.s>1.1){const q=toS(...(p.seat||p.c),p.top+(p.high?p.high+2.5:15*propSize(p))),w=p.name.length*3.6;for(let x=-w;x<=w;x+=18)spots.push([q[0]+x,q[1],12]);if(p.high){const f=fitOf(p);for(const u of[-.33,0,.33])for(const h of[.25,.75])spots.push([...toS(f.c[0]+Math.cos(f.r)*f.l*u,f.c[1]+Math.sin(f.r)*f.l*u,p.top+p.high*h),Math.max(12,f.w*.55*V.s)])}}
   for(const i in S.b)if(!isFort(S.b[i].kind)){const p=M.plots[i];spots.push([...toS(...(S.b[i].at||p.c),p.top+3),4*V.s+4])}
   if(V.s>1.5)for(const p of M.plots)if(SIGN[p.kind]&&!S.b[p.i]&&!p.shut)spots.push([...toS(...p.c,p.top),13]);if(S.boss&&!S.beat){const o=omensHere();for(const k of['up','call'])for(const q of o[k])spots.push([...toS(...q,1),14])}
@@ -4172,8 +4189,46 @@ let star9=null;function stars9(x,w,h){if(!star9){const r=dice(7);star9=Array.fro
 <script>// ---- what is really told about a creature, in our own words, with the page it was read on. Shown in the album once you have met it.
 // An empty text means that the short description already tells what the source says.
 // Only what a source says goes in here. No source, no story: the album then shows the short description alone.
-const FROM9={hu:'Wikipedia, “Hungarian mythology”',fi:'Wikipedia, “Finnish mythology”',gr:'Wikipedia, “List of Greek mythological creatures”',cb:'Wikipedia, “Cantabrian mythology”',en:'Wikipedia, “English folklore”',sl:'Wikipedia, “Supernatural beings in Slavic religion”',sf:'Wikipedia, “Scandinavian folklore”',al:'Wikipedia, “Albanian folk beliefs”',ar:'Wikipedia, “Armenian mythology”',ml:'Wikipedia, “Ghosts in Malay culture”',be:'Wikipedia, “Ghosts in Bengali culture”',ph:'Wikipedia, “Philippine mythical creatures”',jp:'Wikipedia, “List of legendary creatures from Japan”',fc:'Wikipedia, “Fearsome critters”',wa:'Wikipedia, “West African mythology”'};
+const FROM9={br:'Wikipedia, “Brazilian mythology”',th:'Wikipedia, “Ghosts in Thai culture”',cn:'Wikipedia, “List of supernatural beings in Chinese folklore”',hu:'Wikipedia, “Hungarian mythology”',fi:'Wikipedia, “Finnish mythology”',gr:'Wikipedia, “List of Greek mythological creatures”',cb:'Wikipedia, “Cantabrian mythology”',en:'Wikipedia, “English folklore”',sl:'Wikipedia, “Supernatural beings in Slavic religion”',sf:'Wikipedia, “Scandinavian folklore”',al:'Wikipedia, “Albanian folk beliefs”',ar:'Wikipedia, “Armenian mythology”',ml:'Wikipedia, “Ghosts in Malay culture”',be:'Wikipedia, “Ghosts in Bengali culture”',ph:'Wikipedia, “Philippine mythical creatures”',jp:'Wikipedia, “List of legendary creatures from Japan”',fc:'Wikipedia, “Fearsome critters”',wa:'Wikipedia, “West African mythology”'};
 const STORY9={
+china:{
+walker:['It is after the yang, the living force in people. Some said that the dead get up like this when the sun and the moon shine on them before they are buried.','cn'],
+swarm:['Better to meet a panther or a wolf, people used to say. Others describe it as hairy all over, with its heels at the front. Gongs and firecrackers drive it off.','Wikipedia, “List of supernatural beings in Chinese folklore”; The World of Chinese'],
+brute:['It came once a year, on New Year’s Eve, to eat people. Then somebody found out that it couldn’t stand red, or fire, or noise. That is why there is red paper on the doors at New Year, and why the firecrackers go off.','The World of Chinese, “Nian”; Wikipedia, “Nian”'],
+hider:['A fox has to work at it for years before it can pass for a person. The very oldest go up to heaven.','cn'],
+splitter:['Pu Songling told of it first, in his “Strange Stories from a Chinese Studio”. The skin belonged to somebody it had killed.','cn'],
+jammer:['','cn'],
+rager:['It has the body of a lion, long fur like a dog’s and the mouth of a pig. It is one of the four fiends, and stands for stubbornness.','cn'],
+riser:['She started out as a girl’s skeleton that had soaked up the light of the sun and the moon. In “Journey to the West” she wants to eat the monk, because that would make her live for ever.','cn'],
+warder:['That is how an eclipse comes about.','Wikipedia, “List of legendary creatures from China”'],
+serpent:['There is an old picture of it with the elephant in its mouth. It belongs to the Shanhaijing, the book of the mountains and the seas.','Richard Strassberg, “A Chinese Bestiary”']},
+australia:{
+runner:['A stockman saw it in 1918, near the Min Min Hotel. It may be the light of something far away, held close to the ground by a layer of cold air.','Wikipedia, “Min Min light”; Gizmodo Australia'],
+brute:['Australians tell tourists about it. Even the Australian Museum plays along: it can drop eight metres, they say, and the bump alone will stun you.','Australian Geographic; Wikipedia, “Australian folklore”'],
+riser:['Frederick Fisher disappeared from Campbelltown in June 1826. His ghost was seen on a fence, pointing at the place where the body lay, so the story goes. His neighbour was hanged. The town has held a festival for the ghost since 1956.','State Library of New South Wales; Wikipedia, “Fisher’s ghost”']},
+brazil:{
+walker:['He looks after the animals and the trees, and he hates hunters. Whoever follows his footprints goes the wrong way.','br'],
+runner:['Nobody can say what she looks like, because nobody has lived to tell. From far away you see only the fire.','br'],
+thief:['Get hold of the cap, and he has to do you a favour.','br'],
+brute:['','br'],
+hider:['','br'],
+sleeper:['','br'],
+splitter:['She is a woman under a curse.','br'],
+jammer:['A mermaid, but one of the rivers.','br'],
+riser:['The Devil didn’t want his soul either. He has to walk about until Judgement Day.','br'],
+warder:['Others say that it has the body of a man and the hind legs of a goat.','br'],
+serpent:['It has horns like a bull’s. Whoever looks it in the eyes goes blind.','br']},
+andes:{
+walker:['He can make a vein of metal disappear and come back again. If he likes a miner, he whistles loudly when there is danger.','Wikipedia, “Muki (mythology)”'],
+jammer:['He is covered in hair and can take another shape.','Culture Trip, on Colombian myths'],
+rager:['They tell of him in Plato, a town on the Magdalena. He was a fisherman, and he comes back every year on Saint Sebastian’s Day.','Culture Trip, on Colombian myths'],
+giant:['If the whistling is close, he is far away. If it is far away, he is right beside you. He killed his father, and now he has to carry the bones for ever.','Wikipedia, “The Silbón”; Mythlok'],
+serpent:['It fills itself with water and knocks its prey down with the jet.','Mental Floss, on monsters of South America']},
+southafrica:{
+brute:['He has relatives in half of Africa. The Kikuyu say irimu, and the Sotho say dimo.','Boston University, on the ogre in Hausa tales'],
+flyer:['It is as big as a person. Its fat is said to be good for burns from lightning.','Mental Floss, “11 Legendary Monsters of Africa”; StorytellingDB'],
+giant:['The name probably means a great noise.','A Book of Creatures, “Khodumodumo”'],
+serpent:['It lives in a cave in the Richtersveld that is called the Wonder Hole.','Mental Floss, “11 Legendary Monsters of Africa”']},
 lowland:{
 walker:['One of them taught a carpenter how to make wooden shoes. It was his reward for trying to save their forest.','IamExpat, “King Kyrië and the Kabouters”'],
 runner:['In Munkzwalm in Flanders they said that it burns where a treasure is buried. But don’t point at it, or it will break your neck.','“Vlaamsche sagen uit den volksmond” (DBNL)'],
@@ -4269,6 +4324,11 @@ warder:['He belongs to Hades, the lord of the dead.','gr'],
 giant:['They grew out of the blood of Uranus, the sky, where it fell on the earth. In later pictures they have snakes for legs.','gr'],
 serpent:['She guarded a way into the underworld, under the lake of Lerna. Killing her was the second labour of Heracles.','gr']},
 mexico:{
+hider:['She leads men who are out at night to a ravine.','Living in Guatemala, on Guatemalan legends'],
+splitter:['A farmer in Costa Rica stole the wood that was meant for a church and made a cart of it. Now it rolls past the houses of greedy people.','Diario de México, on Central American legends'],
+jammer:['He likes to plait the manes of horses. If there are no horses he takes dogs. And when he falls for a girl with long hair, he follows her about with his guitar.','Wikipedia, “El Sombrerón”; Remezcla'],
+warder:['There is a white one too, and it walks beside people to protect them. The black one is a warning. The more often you see it, the closer your death is.','Living in Guatemala; Global Voices'],
+giant:['In León in Nicaragua she has a partner to dance with, a dwarf with an enormous head.','UNESCO, on the dances of Pacific Nicaragua'],
 runner:['Some say these lights are witches in another shape. Others say there is gold under them.','Kiddle, “Will-o’-the-wisp”']},
 baltic:{
 walker:['They are so small that one can turn into a handful of dust, and back again.','True Lithuania, on mythology and folklore'],
@@ -4400,15 +4460,54 @@ riser:['','Wikipedia, “Hortdan”'],
 giant:['Somebody went through 1,497 Turkish tales. Devs, peris, witches, dragons and others of their kind turned up in 421 of them.','Ege University, on demons in tales and legends'],
 serpent:['Some people believe that dragons still live in the mountains of Tian Shan and Altai.','Wikipedia, “Turkic mythology”'],sleeper:['The name means something like the dark one who presses.','Mental Floss, “Sleep paralysis names around the world”'],warder:['A young man saves her chicks, and in return the emerald bird, queen of the peris, flies him home. On the way he has to feed her: meat when she cries “Gik”, water when she cries “Gak”.','“Forty-four Turkish Fairy Tales”, 1913']},
 centralasia:{rager:['The vampire may have started here. Some think that the belief in him came west across the steppe with the Kipchaks.','Wikipedia, “Upiór”'],warder:['The heroes of the steppe ride a tulpar. Some say its wings can’t be seen once it stands on the ground, so that it passes for any other horse. A winged horse is in the arms of Kazakhstan too.','Wikipedia, “Tulpar”']},
-caribbean:{warder:['It lives in the pine woods of Andros in the Bahamas, and has feathers, red eyes, three toes on each foot and a tail that can grip. Be kind to it and you will have luck. Laugh at it and you won’t.','Wikipedia, “Chickcharney”; Northend Agents']},
-greenland:{warder:['Told around Kugaaruk, in the Arctic of Canada: a bear the size of an iceberg that lives under the sea ice. In one story a lone hunter finds its breathing hole near his iglu, and beats it by thinking faster.','Jose Angutinngurniq, “The Giant Bear”']},
-pacific:{warder:['Muturangi’s pet octopus would not let Kupe’s people fish, so Kupe set out after it, across the whole ocean. He caught up with it in Cook Strait. That is how he came to New Zealand, the story says.','Te Papa; Te Ara, the Encyclopedia of New Zealand']},
+caribbean:{
+walker:['Put a pair of shoes outside the door. It has no feet, or has them on backwards, and will spend the night trying to get the shoes on. A rope full of knots works as well.','Wikipedia, “Jumbie”'],
+sleeper:['A heap of rice or sand on the doorstep keeps her busy until the sun is up.','Wikipedia, “Jumbie”'],
+riser:['It is what people in Jamaica and Barbados call a jumbie.','Wikipedia, “Jumbie”'],warder:['It lives in the pine woods of Andros in the Bahamas, and has feathers, red eyes, three toes on each foot and a tail that can grip. Be kind to it and you will have luck. Laugh at it and you won’t.','Wikipedia, “Chickcharney”; Northend Agents']},
+greenland:{
+hider:['Look straight at them and they are gone. You only get to see one when it is dead, and then it is half human and half caribou.','Wikipedia, “Tariaksuq”'],
+riser:['It was made in secret, from bones, skin and sinew. If the victim knew stronger magic, it turned around and went for its maker. Nobody ever saw one. Those in the museums were carved later, because visitors from Europe wanted to know what they looked like.','Wikipedia, “Tupilaq”; University of Massachusetts'],warder:['Told around Kugaaruk, in the Arctic of Canada: a bear the size of an iceberg that lives under the sea ice. In one story a lone hunter finds its breathing hole near his iglu, and beats it by thinking faster.','Jose Angutinngurniq, “The Giant Bear”']},
+pacific:{
+walker:['They had the bones of Rātā’s father. He went after them in his canoe and brought the bones home.','Andrew Scott, “The Legend of Rātā”'],
+hider:['They were in New Zealand before the first canoes came. They live high up in the mountains, and people could hear them calling to each other.','Te Ara, the Encyclopedia of New Zealand'],warder:['Muturangi’s pet octopus would not let Kupe’s people fish, so Kupe set out after it, across the whole ocean. He caught up with it in Cook Strait. That is how he came to New Zealand, the story says.','Te Papa; Te Ara, the Encyclopedia of New Zealand']},
 holyland:{warder:['A wild man who grows from the ground by a cord at his navel. As far as the cord reaches, no one can come near him. Cut it, and he dies. Rabbis already argued about whether he counts as an animal.','Mishnah Kilayim 8:5 and its commentaries']},
-madagascar:{riser:['','Wikipedia, “Malagasy mythology”']},
+madagascar:{
+walker:['When a child went missing near the caves of Ankarana, people put out food for it and waited. The child came back, they say. Its own feet point backwards.','Gods and Monsters, “Kalanoro”; Madamagazine'],
+brute:['Rafara ran away from him. She threw a stick that turned into a lake, and he drank it. She threw a stone that turned into a forest, and he cut it down with his tail.','African Heritage, “Trimobe and the Little Girl”'],
+splitter:['It is no use climbing a tree. It waits underneath for as long as it takes. Its long ears hang down over its eyes.','A Book of Creatures, “Songòmby”'],
+jammer:['One of them, Ranoro, married a man on land. He was never to say the word salt. She went back into the water and never returned. The Antehiroka still put no salt in their food.','Madamagazine; Money for Madagascar, “Ranoro, the Daughter of the Water”'],
+flyer:['It really lived, and one of its eggs held as much as seven ostrich eggs. A French governor wrote in the 1650s that it kept to the loneliest places, where nobody could catch it.','Wikipedia, “Elephant bird”; Google Arts & Culture'],
+warder:['When old hippo bones turned up in the ground, people called them lalomena bones.','A Book of Creatures, “Làlomèna”'],
+giant:['A French governor in the 1600s was told of an animal as big as a calf, with a round head and the face of a man. It may have been one of these.','Godfrey and others, in Frontiers; O Eco'],
+serpent:['Boats carried an axe and a silver ring at the bow to keep it away. In 1926 a man saw lights at sea on the night a cyclone was on its way. That was the tompondrano, he was told.','A Book of Creatures, “Tompondrano”'],riser:['','Wikipedia, “Malagasy mythology”']},
 indochina:{
+brute:['Every year the village had to give it somebody to eat. When it was Lý Thông’s turn, he tricked his friend Thạch Sanh into going. Thạch Sanh went, and took his axe.','Wikipedia, “The Story of Thạch Sanh”; Mytour'],
+shell:['Any crocodile that came into his cave turned into a person. He stole a rich man’s daughter. A merchant, Krai Thong, dived down after them and brought her back.','Wikipedia, “Krai Thong”'],
+medic:['Manora was one, and a prince fell in love with her. While he was away at war they wanted to sacrifice her, so she went back to her own people. He had to go and look for her.','Scroll.in, on Suthon and Manora; Mythlok'],
+jammer:['They are people who drowned, and they are out for revenge. Many Vietnamese know them from their grandparents’ stories.','The Smart Local, on Vietnamese ghosts'],
+serpent:['They kept hurting the fishermen, who went to the king about it. He told them to draw water monsters on their skin with ink. After that they were left alone. It may have been a crocodile once.','Vietnam, mon pays natal, on tattoos; Wikipedia, “Vietnamese dragon”'],
+hider:['','th'],
+sleeper:['','th'],
+splitter:['A vampire that lives in the forest.','th'],
+rager:['','th'],
+flyer:['Some say that he is married to Krasue, who flies at night too. She is only a head.','th'],
+riser:['','th'],
+giant:['It is always hungry, and hardly anything fits through a mouth like that. It stands as tall as a house with two floors.','th'],
 warder:['In the villages of northern Vietnam a stone nghê stands in front of the gate and keeps evil out. It has the head of a lion, the body of a dog, and a long tail.','Wikipedia, “Nghê”; Viet Nam News'],
 walker:['Once a year, in Dan Sai in Thailand, people put on masks with long wooden noses, with a basket for steaming rice as the hat, and walk through the town with bells on.','Wikipedia, “Phi Ta Khon”']},
 malay:{
+runner:['Sometimes it is a burning man who walks on his hands. It won’t come near anybody who is touching the bare ground.','Detik, “Apa itu Banaspati?”; Gramedia'],
+brute:['It can look like anybody it likes. When it is after a woman, it comes as her husband.','Kompasiana, on Genderuwo'],
+shell:['Two of them are believed to guard the rivers of Jakarta. That is why the Betawi people bring a crocodile made of bread when they propose.','Jakarta Culture Office, on crocodile bread'],
+hider:['They look like us, only more beautiful, and some say that they have no groove in the upper lip. When somebody gets lost in the forest, they get the blame.','Wikipedia, “Orang bunian”; Yahoo Malaysia'],
+medic:['Jaka Tarub hid her scarf in the rice barn, so that she had to stay. One grain in the pot was a meal, as long as he never looked in. He looked. After that the rice ran low, and there lay the scarf.','KnE Social Sciences, on Jaka Tarub'],
+sleeper:['When it happens, Indonesians say ketindihan. Doctors say sleep paralysis.','Suara, “Ketindihan”'],
+splitter:['It belongs to the coconut palms. One good kick would settle it, but people are always too scared.','Mojok, on ghosts and their trees'],
+rager:['A real tiger leaves the print of four toes. This one leaves five. They are said to have a whole village on Gunung Ledang.','New Straits Times, “In pursuit of a were-tiger”'],
+serpent:['It is as thick as a drum, with a dragon’s head and seven nostrils. The Iban see it as a protector. Near Engkilili lies a long rock that is said to be one, turned to stone.','Sarawak Museum Journal; The Borneo Post; Brunei Resources'],
+pincher:['Somebody has to stay at home and watch a candle that floats in a bowl of water. If the flame flickers, the boar is in trouble. If it comes home safely, its black robe is full of other people’s money.','Wikipedia, “Babi ngepet”'],
+flyer:['By day a leyak is an ordinary neighbour. When someone in Bali falls ill and nobody knows why, a healer may say that a leyak did it.','Gods and Monsters, “Leyak”'],
+giant:['He gave a lonely old woman a magic seed that would turn into a child. In return he wanted to eat the child when it was grown. When he came back, she wouldn’t give it up.','Kompasiana, on Buto Ijo'],
 walker:['The dead are buried in a white shroud tied with knots. If someone forgets to undo them, the dead man comes back in it. With his feet still tied, he has to hop.','ml'],
 swarm:['As small as a doll, and after blood. You can see dried ones on show, but those seem to have been made by hand.','ml'],
 jammer:['A spirit of rivers and lakes. From the bank it looks like nothing but a log drifting by.','ml'],
@@ -4439,6 +4538,8 @@ warder:['','ph'],
 giant:['A hairy giant, well over two metres tall, who lives in a big tree.','ph'],
 serpent:['There used to be seven moons. This serpent swallowed six of them.','ph']},
 japan:{
+thief:['The tanuki is a real animal, the raccoon dog. In the stories it can take any shape it likes.','jp'],
+hider:['Somebody who died and can’t find rest.','jp'],
 walker:['A water creature with a hollow full of water on top of its head. It loves cucumbers.','jp'],
 runner:['When somebody dies, a ball of fire floats by. It is said to be their soul.','jp'],
 brute:['The demon of Japan: big as an ogre, and often with horns.','jp'],
@@ -4466,18 +4567,65 @@ rager:['A big ghostly panther. Every teller describes it differently: one gave i
 giant:['Something like a moose with no joints in its legs, so it can never lie down. Its upper lip is so long that it can’t graze either.','fc'],
 serpent:['','fc']},
 westafrica:{
+runner:['It gets in through the keyhole. If you catch it, it turns into a human being.','Mental Floss, “11 Legendary Monsters of Africa”; FACNH'],
+thief:['All stories used to belong to the sky god. Anansi asked for them, and had to bring a snake, some ants and one of the little folk of the forest. He managed it, and ever since they have been called Anansi stories.','Melville Herskovits, on Ashanti tales'],
+brute:['The storytellers know female ones as well. They are called dodanniya.','Boston University, on the ogre in Hausa tales'],
+medic:['They are tiny and hairy, live in anthills and smoke long pipes.','Fantasy Faction, “The Creatures in the Shadows”'],
+serpent:['In 2006 some dragon hunters travelled to the Gambia to talk to people who had seen it.','Wikipedia, “West African mythology”'],
 walker:['','Mythlok, “Mmoatia”; Old World Gods'],
 hider:['','Wikipedia, “Madam Koi Koi”'],
 flyer:['','wa'],
 jammer:['','Wikipedia, “Little people (mythology)”']},
-centralafrica:{walker:['','Wikipedia, “Kishi (folklore)”']},
-eastafrica:{sleeper:['A woman of the Somali forest with one enormous ear. She can hear you from very far away.','“The Somali Forest”; ethiopianfolktales.com']},
-arab:{walker:['','Encyclopaedia Iranica, “Ġul”']},
-persian:{walker:['','Encyclopaedia Iranica, “Ġul”']},
-korea:{walker:['Hairy, with big eyes and a club. Many pictures give it a horn, but that came into Korean schoolbooks only in colonial times, researchers say.','Creatrip on the folklorist Kim Jong-dae; Korean Literature Now']},
-southcone:{walker:['','Wikipedia, “Gualichu”']}};
+centralafrica:{
+shell:['It eats only plants. It just doesn’t like to be disturbed.','Wikipedia, “Emela-ntouka”'],
+medic:['It has two horns, and they are crooked. When it sleeps they hang down, all soft. When it is frightened they go hard.','Wikipedia, “Abada (unicorn)”'],
+jammer:['He lives in a hollow tree, with grass for a beard and leaves for clothes. His mouth opens wide enough for a whole person.','A Book of Creatures, “Eloko”; Wikipedia, “Eloko”'],
+riser:['In Gabon, ndzumbi is a dead person, or the ghost of one. The word zombie comes from Africa.','Encyclopedia.com, “Zombie”'],
+serpent:['It is fed on eggs and porridge. Hit it, and its owner feels the blow. Kill it, and the owner dies too.','Wikipedia, “Ilomba”; Kitwe Online'],
+flyer:['In 1932 an explorer described it as a flying reptile. The people who lived there had known about it for much longer.','Mental Floss, “11 Legendary Monsters of Africa”'],
+giant:['A German animal dealer, Hagenbeck, heard of something half elephant and half dragon, and sent an expedition. It found nothing.','A Book of Creatures, “Mokele-mbembe”'],walker:['','Wikipedia, “Kishi (folklore)”']},
+eastafrica:{
+walker:['In Zanzibar they say that the spirits were created and sent to earth, just as people were.','Leiden University, on the spirits of Zanzibar'],
+brute:['It goes about at night and takes people’s scalps. In 1932 the Natural History Museum said that many of them were nothing but spotted hyenas.','Wikipedia, “Nandi bear”'],
+shell:['Pliny wrote that its look would kill you. Aelian said that it was the breath, because it ate only poisonous plants. It may have been a gnu.','Wikipedia, “Catoblepas”'],
+hider:['It comes to the houses and talks like a person. Pliny thought that it had a single long tooth in each jaw.','Wikipedia, “Crocotta”'],
+rager:['It made him a hyena. If he did the same again before dawn, he was a man once more. They tell of him in Somalia.','Wikipedia, “Werehyena”'],
+riser:['The word means wind. There are kind ones too, which stay in a family and look after it.','German Wikipedia, “Pepo”'],
+warder:['A farmer shot two of them in 1931, high up in the mountains. They looked like grown lions with the spots of a cub. An expedition went to look for more, and found only tracks.','Wikipedia, “Marozi”'],
+giant:['A girl went back to the beach for a shell. He put her in his drum and made her sing in one village after another. Then he came to her own, and her mother knew the voice.','Verna Aardema, “Bimwili and the Zimwi”, from summaries'],
+jammer:['They tell of it all the way from Lake Victoria to the lower Zambezi.','A Book of Creatures, “Crowing Crested Cobra”'],
+serpent:['People on the north shore used to give it cattle. It hasn’t been seen since the time of the sleeping sickness.','A Book of Creatures, on Lake Victoria'],sleeper:['A woman of the Somali forest with one enormous ear. She can hear you from very far away.','“The Somali Forest”; ethiopianfolktales.com']},
+arab:{
+runner:['One of its parents was a jinn. Others say that they are the people of Iram, the lost city of the pillars, who were punished like this.','Wikipedia, “Nasnas”; Ithraeyat'],
+splitter:['They tell of him all along the Gulf. The first half of his name is Arabic and the second is Persian: father, and sea.','Wikipedia, “Qatari folklore”'],walker:['','Encyclopaedia Iranica, “Ġul”']},
+persian:{
+thief:['Two mule drivers from Isfahan slept in the desert with their feet against each other’s and a blanket over everything but their heads. The palis went round and round them until morning. It had been through a thousand and thirty-three valleys, it complained, and had never met a man with two heads.','A Book of Creatures, “Palis”'],
+hider:['The name means the one who tests men. The Bakhtiari tell of it.','Encyclopaedia Iranica, “Davāl-pā”'],
+jammer:['In Persian you can still call somebody a davalpa who clings to you and won’t stop asking for things.','Encyclopaedia Iranica, “Davāl-pā”'],
+giant:['The White Div himself was the last of Rostam’s seven labours. His blood gave the blind king his sight back, and Rostam wore his head as a helmet.','Wikipedia, “Div-e Sepid”'],walker:['','Encyclopaedia Iranica, “Ġul”']},
+korea:{
+runner:['Tall blue flames, and they mean that a dokkaebi is close. Buckwheat jelly will put him in a good mood.','Wikipedia, “Dokkaebi”'],
+brute:['A dokkaebi likes to stop people on the road and wrestle with them. Go for his right side. At dawn he may turn into an old broom.','Wikipedia, “Dokkaebi”; The Korea Times'],
+shell:['A monk in hiding made it out of grains of rice and fed it needles. When soldiers came at it with swords, it ate those too.','Wikipedia, “Bulgasari (creature)”'],
+medic:['A woodcutter hid her winged clothes, so she had to stay and marry him. When they had two children, he showed her the clothes, and she flew home with them. He turned into a rooster. That is why roosters climb up high to crow.','Korea.net; Wikipedia, “The Heavenly Maiden and the Woodcutter”'],
+splitter:['It has no arms or legs either. They say that whoever sees it will die. Perhaps it is somebody who had no children to remember them.','Wikipedia, “Egg ghost”'],
+jammer:['It is lonely down there, so it pulls somebody in. Koreans talk of water ghost tactics when a person in trouble drags you down as well.','Gwangju News, “Korean Ghosts”'],
+rager:['It lives on a mountain in Busan, people say, and is a little bigger than a man. The story is a young one, and spread over the internet around 2012.','Wikipedia, “Jangsan (Busan)”; Mythlok'],
+flyer:['It lives for a thousand years and is said to come when there is peace. You can see it painted in old tombs. In 2018 a big puppet of it came to the opening of the Winter Olympics.','Wikipedia, “Inmyeonjo”; The Korea Times'],
+warder:['It has to find new people for the tiger to eat. So those who had been killed by a tiger were burned and buried on the spot.','The Korea Times, “5 creepy Korean creatures”'],
+thief:['So at New Year people take their shoes indoors. If yours are gone in the morning, it means bad luck.','Transparent Language, “New Year’s Superstitions”'],
+hider:['In the old tale of the fox sister, it is the liver she wants. But some say that a gumiho who leaves people alone for a thousand days becomes human.','The Korea Times; Wikipedia, “Kumiho”'],
+giant:['It is made of darkness and lives on fear. The more it frightens you, the bigger it gets.','The Korea Times, “5 creepy Korean creatures”'],
+serpent:['Some say that it also has to catch a yeouiju, a jewel that falls from heaven.','Wikipedia, “Korean dragon”'],walker:['Hairy, with big eyes and a club. Many pictures give it a horn, but that came into Korean schoolbooks only in colonial times, researchers say.','Creatrip on the folklorist Kim Jong-dae; Korean Literature Now']},
+southcone:{
+thief:['He protects the birds and the forest. Tobacco and honey put him in a good mood, and garlic in the corners keeps him out of the house.','Buenos Aires Herald; Matador Network; Listverse'],
+pincher:['When it has eaten its fill of gold it is too heavy to fly, so it runs. A miner who follows quietly will find the gold. One who is greedy will find a cliff.','Wikipedia, “Alicanto”; Universidad de Chile'],
+shell:['There are claws all along its edge. In central Chile they speak of an octopus with more eyes than you can count.','A Book of Creatures, “Cuero”'],
+rager:['In Argentina the president can be godfather to a seventh son. Some say that it was meant to break the curse.','Buenos Aires Herald, on mythological creatures'],
+warder:['Some employers used the story to keep their workers in line.','Buenos Aires Herald, on mythological creatures'],
+serpent:['The Mapuche call it a cuero, a hide, because it looks as if it were covered in cowskin.','Matador Network, on creatures of Argentina'],walker:['','Wikipedia, “Gualichu”']}};
 // ordinary animals that got into the casts
-const BEAST9=new Set('Skata,Locust,Crow,Old camel,Coyote,Chapulín,Tlacuache,Colibrí,Mongoose,Land crab,Green monkey,Doctor bird,Saúva,Macaco-prego,Tatu-canastra,Uirapuru,Baboon,Meerkat,Pied crow,Honey badger,Oxpecker,Dung beetle,Szarka,Jackdaw,Tortoise,Hare,Saksağan,Chamois,Fox,Jay,Bezoar goat,Hooded crow,Saiga,Corsac fox,Marmot,Magpie,Macaque,House crow,One-horned rhino,Leopard,Myna,Lopburi macaque,Treepie,Civet,Musang,Rat,Kkachi,Swooping magpie,Echidna,Tawny frogmouth,Lyrebird,Ghost bat,Weka,Kea,Coconut crab,Tūī,Cuy,Squirrel monkey,Spectacled bear,Jaguar,Tucura,Hornero,Arctic hare,Arctic fox,Lemming,Raven,Polar bear,Walrus,Eider,Gyrfalcon,Narwhal,Pangolin,Fruit bat,Forest elephant,Firefly,Potto,Driver ant,Grey parrot,Hippo,Okapi,Hammer-headed bat,Dik-dik,Vervet,Red-billed quelea,Marabou stork,Honeyguide,Camel spider,Augur buzzard,Sifaka,Fossa,Red locust,Drongo,Radiated tortoise,Leaf-tailed gecko,Aye-aye,Zebu,Gazelle,Golden jackal,Hoopoe,Morepork,Striped hyena,Gazza ladra'.split(','));
+const BEAST9=new Set('Baobab bat,Watchful gorilla,Skata,Locust,Crow,Old camel,Coyote,Chapulín,Tlacuache,Colibrí,Mongoose,Land crab,Green monkey,Doctor bird,Saúva,Macaco-prego,Tatu-canastra,Uirapuru,Baboon,Meerkat,Pied crow,Honey badger,Oxpecker,Dung beetle,Szarka,Jackdaw,Tortoise,Hare,Saksağan,Chamois,Fox,Jay,Bezoar goat,Hooded crow,Saiga,Corsac fox,Marmot,Magpie,Macaque,House crow,One-horned rhino,Leopard,Myna,Lopburi macaque,Treepie,Civet,Musang,Rat,Kkachi,Swooping magpie,Echidna,Tawny frogmouth,Lyrebird,Ghost bat,Weka,Kea,Coconut crab,Tūī,Cuy,Squirrel monkey,Spectacled bear,Jaguar,Tucura,Hornero,Arctic hare,Arctic fox,Lemming,Raven,Polar bear,Walrus,Eider,Gyrfalcon,Narwhal,Pangolin,Fruit bat,Forest elephant,Firefly,Potto,Driver ant,Grey parrot,Hippo,Okapi,Hammer-headed bat,Dik-dik,Vervet,Red-billed quelea,Marabou stork,Honeyguide,Camel spider,Augur buzzard,Sifaka,Fossa,Red locust,Drongo,Radiated tortoise,Leaf-tailed gecko,Aye-aye,Zebu,Gazelle,Golden jackal,Hoopoe,Morepork,Striped hyena,Gazza ladra'.split(','));
 // the lines under a creature in the album
 function told9(r,k){const s=STORY9[r]?.[k];if(s)return[s[0]&&el('p',s[0],'tale9'),el('p','Source: '+(FROM9[s[1]]||s[1]),'src9')];return BEAST9.has(face(r,k).n)?[el('p','A real animal, not one from the stories.','src9')]:[]}
 </script>
@@ -4583,7 +4731,7 @@ function bestLook(){const R=S.gates.map(i=>M.R[i]).filter(Boolean),pts=[],k=Math
   const l=Math.hypot(sx,sy)||1,z=Math.min(26,38*l/(l+400));return{x:M.goal[0]+sx/l*z,y:M.goal[1]+sy/l*z,r:best}}
 function openTale(){if(!S||S.over)return;const box=$('tale'),p=el('div',null,'leaf'),lines=opening(),near2=Math.min(7,Math.max(V.s*2.1,5.4)),back={s:V.s,t:V.t},look1=bestLook();telling=true;document.body.classList.add('telling');burning=0;
   p.append(el('i',S.tonight?`Tonight: ${S.tonight.name}`:`Chapter ${word(chapter())}`),el('h2',M.name),...lines.map(t=>el('p',t)),btn('Light the fire',null,'go'));box.replaceChildren(p);box.hidden=false;V.s=near2;V.t=1.02;V.r=look1.r;clamp();
-  requestAnimationFrame(()=>{const h=p.offsetHeight;if(h>0&&telling){const y=(ch-h)/2,a=toM(cw/2,y),g0=M.goal;V.x+=g0[0]-a[0];V.y+=g0[1]-a[1];clamp()}});
+  requestAnimationFrame(()=>{const h=p.offsetHeight;if(h>0&&telling){const y=(ch-h)/2,a=toM((cw+pad.l)/2,y),g0=M.goal;V.x+=g0[0]-a[0];V.y+=g0[1]-a[1];clamp()}});
   box.onclick=()=>{box.hidden=true;box.onclick=null;telling=false;document.body.classList.remove('telling');wake();glide({...look1,...back,s:Math.min(near2,V.s,back.s*1.4)},still?1:1300);hud();save()}}
 // the chapters so far, for the run and its end
 function taleSoFar(){const L=S.story.map((s,i)=>[`Chapter ${word(i+1)}: ${s.name}`,s.say]).filter(q=>q[1]);if(!S.over&&!S.won)L.push([`Chapter ${word(chapter())}: ${M.name}`,opening().slice(0,2).join(' ')]);if(!L.length)return[];const w=el('div',null,'card leaf2');for(const[a,b]of L)w.append(el('h3',a),el('p',b));return[w]}
@@ -4948,7 +5096,7 @@ function pastRuns(gl){const box=el('div',null,'past'),L=[...alm.runs].reverse().
 const CARD={w:1080,h:1350,m:44};
 // the town as it is now, w by h pixels, seen from low over the fire
 function townShot(w,h,o={}){if(!M||!R3)return null;const was={V:{...V},cw,ch,dark,burning,quake,pad:{...pad},s9:scene9,sel},out=document.createElement('canvas');out.width=w;out.height=h;
-  try{posing=true;scene9='';sel=null;gliding++;quake=0;cw=w/(o.k||2);ch=h/(o.k||2);pad.t=pad.b=0;R3.setPixelRatio(o.k||2);R3.setSize(cw,ch,false);dark=o.dark??.92;burning=1;const up=o.up??.13;V.s=o.s??Math.max(4.6,cw/92);V.t=o.t??1.08;V.r=o.r??was.V.r;const sd=(o.side||0)*cw/V.s;V.x=M.goal[0]-Math.sin(V.r)*ch*up/V.s-Math.cos(V.r)*sd;V.y=M.goal[1]-Math.cos(V.r)*ch*up/V.s+Math.sin(V.r)*sd;aimCam();for(let i=0;i<3;i++){dirty=i<1;draw(.0001);dark=o.dark??.92;burning=1}out.getContext('2d').drawImage($('g3'),0,0,w,h)}
+  try{posing=true;scene9='';sel=null;gliding++;quake=0;cw=w/(o.k||2);ch=h/(o.k||2);pad.t=pad.b=pad.l=0;R3.setPixelRatio(o.k||2);R3.setSize(cw,ch,false);dark=o.dark??.92;burning=1;const up=o.up??.13;V.s=o.s??Math.max(4.6,cw/92);V.t=o.t??1.08;V.r=o.r??was.V.r;const sd=(o.side||0)*cw/V.s;V.x=M.goal[0]-Math.sin(V.r)*ch*up/V.s-Math.cos(V.r)*sd;V.y=M.goal[1]-Math.cos(V.r)*ch*up/V.s+Math.sin(V.r)*sd;aimCam();for(let i=0;i<3;i++){dirty=i<1;draw(.0001);dark=o.dark??.92;burning=1}out.getContext('2d').drawImage($('g3'),0,0,w,h)}
   finally{posing=false;cw=was.cw;ch=was.ch;dark=was.dark;burning=was.burning;quake=was.quake;scene9=was.s9;sel=was.sel;Object.assign(pad,was.pad);V=was.V;dirty=true;resize()}return out}
 // a creature large and cut to its outline
 function bigFace(k,n=520){const small=portrait(k);if(!R2)return small;const o=new THREE.Mesh(geo('e'+(here+':'+k).replace(':',''),face(here,k).m),paintM);o.rotation.y=-.6;o.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(o),m=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).length()*.52,c=R2.c;R2.s.add(o);c.left=c.bottom=-r;c.right=c.top=r;c.position.set(m.x+30,m.y+18,m.z+42);c.lookAt(m);c.updateProjectionMatrix();R2.setSize(n,n,false);R2.render(R2.s,c);R2.s.remove(o);const e=document.createElement('canvas');e.width=e.height=n;const x=e.getContext('2d',{willReadFrequently:true});x.drawImage(R2.domElement,0,0);R2.setSize(144,144,false);
@@ -5064,7 +5212,7 @@ function hud(){
       else m=p.mark?`${p.name}. ${markText(p.mark)}`:`${cap1(where)}. ${PK[p.kind].d} Room for ${plural(cap,'tower')}. ${pass}`;
       if(!guardedBy(p))for(const q of all){const c=costOf(p,q),no=barred(p,q);A.push([`${BL[q].n} ${c||'free'}`,no||(EARNS(q)?`${yields(p,q,null,slots(p)[sel.n])} a wave`:isFort(q)?plural(cap,'tower spot'):BL[q].d),true,()=>{sel.pre=q},q,!no&&S.money>=c?'':'dim',q==k])}}
     else{const left=isFort(b.kind)?room(b.i):0;
-      if(k&&left){const q=slots(p)[sel.n],lv=sel.crate?.lv||(deal_('pupils')?2:1),c=sel.crate?0:towerCost(k,sel.i),s=TW[k].s;m=`${TW[k].n}: ${TW[k].d}. ${facts({k,i:sel.i,x:q[0],y:q[1],lv}).replace(/^./,c=>c.toUpperCase())} ${schoolLine(s,1)} Tap another + to compare spots.`+(deal_('few')&&S.tw.length==8?' This is your ninth tower: the lone watch then turns from 80% more damage into 20% less.':'');
+      if(k&&left){const q=slots(p)[sel.n],lv=sel.crate?.lv||(deal_('pupils')?2:1),c=sel.crate?0:towerCost(k,sel.i),s=TW[k].s;m=`${TW[k].n}${sel.crate?`, level ${lv}`:''}: ${TW[k].d}. ${facts({k,i:sel.i,x:q[0],y:q[1],lv}).replace(/^./,c=>c.toUpperCase())} ${schoolLine(s,1)} Tap another + to compare spots.`+(deal_('few')&&S.tw.length==8?' This is your ninth tower: the lone watch then turns from 80% more damage into 20% less.':'');
         A.push([full()?'The smith keeps ten towers at most':sel.crate?'Place it here for free':`Build here for ${c}`,`you have ${Math.floor(S.money)}`,!full()&&S.money>=c,()=>{if(arm(sel.i,k,sel.n,sel.crate)){dirty=true;const stay=!sel.crate;sel=room(sel.i)?{...sel,crate:null,pre:stay?k:null,n:spot(sel.i,sel.x,sel.y)}:null}},k,'wide buy'])}
       else m=`${isFort(b.kind)?`${BL[b.kind].n}, ${cap-left} of ${plural(cap,'spot')} used`:`${BL[b.kind].n}: ${BL[b.kind].d}`}.${EARNS(b.kind)?` Earns ${yields(p,b.kind,b)} a wave${b.rob?', robbed this wave':!live(b)?', from the next one on':''}.${keeps()}`:b.kind=='bank'?` Adds ${Math.round(shopPay()*bankRate())} a wave.`:''} ${Math.ceil(b.hp)} of ${b.max} health. ${pass}`+(left?' Pick a tower to see what it would do.':'');
       if(left){const seen=new Set();for(const t of S.crate){const id=t.k+t.lv;if(seen.has(id))continue;seen.add(id);const n=S.crate.filter(o=>o.k+o.lv==id).length;A.push([`${TW[t.k].n} level ${t.lv}`,`free, ${n} packed`,true,()=>{sel.pre=t.k;sel.crate=t},t.k,'crate',sel.crate&&sel.crate.k+sel.crate.lv==id])}
@@ -5076,7 +5224,7 @@ function hud(){
   if(!sel&&foe&&S.on&&!foe.gone){const e=foe,q=EN[e.k];m=`${q.n}: ${Math.ceil(e.hp)} of ${Math.ceil(e.max)} health${e.ice>0?', frozen':e.at?', held up by clay':e.slow?', slowed':''}${e.burn>0?', burning':''}${e.venom>0?', poisoned':''}${e.curse?', cursed':''}${e.ward?`, protected by a ${low(EN.warder)}`:''}. ${cap1(q.d)}. ${TIP[e.k]}`}
   put('msg',m);$('msg').hidden=!m;
   const key=A.map(a=>[a[0],a[1],a[2],a[5],a[6]].join()).join('|')+(sel?sel.i:'')+S.tw.length;if(key!==actKey){actKey=key;const old=$('act').querySelector('.strip'),same=old&&old.dataset.of==(sel?.i??''),x=same?old.scrollLeft:0;
-    const one=a=>{const card=a[4]&&!a[5]?.includes('wide'),cost=card&&/^(.*) (\d+|free)$/.exec(a[0]),b=el('button',null,(a[5]?.includes('wide')?'go ':a[4]?'opt ':'')+(a[5]||'')+(a[6]?' on':'')),t=el('span',cost?cost[1]:a[0]);t.append(el('small',card?String(a[1]).split(/\. (?=[A-Z])/)[0]:a[1]));if(a[4])b.append(icon(a[4],a[5]?.includes('wide')?44:38));b.append(t);if(cost)b.append(el('em',cost[2],cost[2]=='free'?'':'coin'));b.disabled=!a[2];if(a[6]!=null)b.setAttribute('aria-pressed',!!a[6]);b.onclick=()=>{a[3]();actKey='';hud();save()};return b},is=(a,w)=>w==(a[5]?.includes('wide')?'wide':a[4]?'opt':'end'),strip=el('div',null,'strip'),end=el('div',null,'ends');strip.dataset.of=sel?.i??'';
+    const one=a=>{const card=a[4]&&!a[5]?.includes('wide'),crate=card&&a[5]=='crate',cost=card&&(crate?/^(.*) (level \d+)$/:/^(.*) (\d+|free)$/).exec(a[0]),b=el('button',null,(a[5]?.includes('wide')?'go ':a[4]?'opt ':'')+(a[5]||'')+(a[6]?' on':'')),t=el('span',cost?cost[1]:a[0]);t.append(el('small',card?String(a[1]).split(/\. (?=[A-Z])/)[0]:a[1]));if(a[4])b.append(icon(a[4],a[5]?.includes('wide')?44:38));b.append(t);if(cost)b.append(el('em',cap1(cost[2]),crate||cost[2]=='free'?'':'coin'));b.disabled=!a[2];if(a[6]!=null)b.setAttribute('aria-pressed',!!a[6]);b.onclick=()=>{a[3]();actKey='';hud();save()};return b},is=(a,w)=>w==(a[5]?.includes('wide')?'wide':a[4]?'opt':'end'),strip=el('div',null,'strip'),end=el('div',null,'ends');strip.dataset.of=sel?.i??'';
     strip.append(...A.filter(a=>is(a,'opt')).map(one));end.append(...A.filter(a=>is(a,'end')).map(one),btn('Close',()=>{sel=null;hud()},'shut'));$('act').replaceChildren(...A.filter(a=>is(a,'wide')).map(one),...(strip.children.length?[strip]:[]),end);strip.scrollLeft=x}
 }
 // who is in this wave, or still left of it. Tapping one opens the cards of the whole wave.
