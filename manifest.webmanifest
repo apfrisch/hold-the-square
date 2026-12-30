@@ -4,11 +4,7 @@
  "description": "Defend any real street on Earth against the creatures its people tell stories about.",
  "start_url": "./",
  "scope": "./",
- "display": "fullscreen",
- "display_override": [
-  "fullscreen",
-  "standalone"
- ],
+ "display": "standalone",
  "orientation": "any",
  "background_color": "#0f0a16",
  "theme_color": "#150d08",
